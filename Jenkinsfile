@@ -41,5 +41,16 @@ pipeline {
             	sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .'
         	}
     	}	
+	    stage('Push') {
+    		steps {
+        		withCredentials([usernamePassword(credentialsId: 'dockerhub-cred',   // ① lấy credential trong Jenkins
+                                          			usernameVariable: 'DH_USER',       // ② username → biến DH_USER
+                                          			passwordVariable: 'DH_TOKEN')]) {  // ③ token → biến DH_TOKEN
+            	sh '''
+                	echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin   # ④ đăng nhập
+                	docker push $IMAGE_NAME:$IMAGE_TAG                               # ⑤ push tag commit
+					}   
+    			}       
+			} 
+		}
 	}
-}
