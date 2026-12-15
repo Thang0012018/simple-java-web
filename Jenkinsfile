@@ -1,5 +1,5 @@
 pipeline {
-    agent node_3
+    agent { label 'node_3' }
 
     stages {
 	stage('Checkout') {
