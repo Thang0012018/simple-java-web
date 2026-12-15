@@ -1,5 +1,10 @@
 pipeline {
     agent { label 'node_3' }
+    environment {
+        APP_NAME       = 'simple-java-maven-app'
+        AUTHOR         = 'thangtd1991'
+        IMAGE_NAME     = "${AUTHOR}/${APP_NAME}"
+    }
 
     stages {
 	stage('Checkout') {
@@ -28,5 +33,13 @@ pipeline {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
-    }
+		stage('Docker Build') {
+       		 steps {
+            	script {
+                	env.IMAGE_TAG = env.GIT_COMMIT.take(7)     // lấy 7 ký tự đầu, ví dụ: a1b2c3d
+            	}
+            	sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .'
+        	}
+    	}	
+	}
 }
