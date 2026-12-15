@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent node_3
 
     stages {
 	stage('Checkout') {
