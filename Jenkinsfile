@@ -52,7 +52,12 @@ pipeline {
                 	docker push $IMAGE_NAME:$IMAGE_TAG                               # ⑤ push tag commit
 					'''
 					}   
-    			}       
+    			} 
+				post {
+                	always {
+						sh 'docker logout || true; docker rmi $IMAGE_NAME:$IMAGE_TAG  || true'
+                	}
+            	}		
 			} 
 		}
 	}
