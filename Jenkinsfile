@@ -37,7 +37,7 @@ pipeline {
 						SONAR_AUTH_TOKEN = credentials('sonar-token')
 						}
                     steps {
-                        sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME} Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_AUTH_TOKEN"
+                        sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME} -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_AUTH_TOKEN"
                         }
                 }
                 stage('Dependency Check') {
