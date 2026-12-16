@@ -81,7 +81,7 @@ pipeline {
           		sh '''
            		 # Báo cáo đầy đủ để lưu lại
             		trivy image --severity HIGH,CRITICAL --ignore-unfixed \
-              	  "$IMAGE_NAME:$IMAGE_TAG" > $WORK_SPACE/trivy_$IMAGE_NAME:$IMAGE_TAG.report
+              	  "$IMAGE_NAME:$IMAGE_TAG" > $WORK_SPACE/trivy_$IMAGE_TAG.report
           		'''
         	}
       	post {
