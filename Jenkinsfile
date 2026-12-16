@@ -35,6 +35,7 @@ pipeline {
 					environment {
 						SONAR_HOST_URL = 'http://192.168.1.244:9000'
 						SONAR_AUTH_TOKEN = credentials('sonarqube')
+					}
                     steps {
                         sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME} Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_AUTH_TOKEN"
                         }
