@@ -7,7 +7,7 @@ pipeline {
     }
 
     stages {
-	stage('Checkout') {
+	    stage('Checkout') {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/Thang0012018/simple-java-web.git'
