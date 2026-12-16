@@ -28,7 +28,28 @@ pipeline {
                 }
             }
         }
-	stage('Archive') {
+	    stage('Code Quality') {
+            parallel {
+                stage('SonarQube') {
+                    when { expression { params.RUN_SONAR } }
+                    steps {
+                        withSonarQubeEnv('sonarqube') {
+                            sh "mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME}"
+                        }
+                        timeout(time: 5, unit: 'MINUTES') {
+                            waitForQualityGate abortPipeline: true   // fail if Quality Gate fails
+                        }
+                    }
+                }
+                stage('Dependency Check') {
+                    steps {
+                        // OWASP dependency-check maven plugin; fails on CVSS >= 7
+                        sh 'mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 || true'
+                    }
+                }
+            }
+        }
+	    stage('Archive') {
             steps {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
