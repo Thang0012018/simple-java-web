@@ -73,12 +73,25 @@ pipeline {
                 	docker push $IMAGE_NAME:$IMAGE_TAG                               # ⑤ push tag commit
 					'''
 					}   
-    			} 
-				post {
-                	always {
-						sh 'docker logout || true; docker rmi $IMAGE_NAME:$IMAGE_TAG  || true'
-                	}
-            	}		
+    			} 		
 			} 
-		}
+		stage('Trivy Image Scan') {
+      		steps {
+          		sh '''
+           		 # Báo cáo đầy đủ để lưu lại
+            		trivy image --severity HIGH,CRITICAL --ignore-unfixed \
+              		--format json -o trivy-image.json "$IMAGE"
+
+            		# Gate: fail nếu còn HIGH/CRITICAL đã có bản vá
+			         trivy image --severity HIGH,CRITICAL --ignore-unfixed \
+             		 --exit-code 1 --format table "$IMAGE"
+          		'''
+        	}
+      	}
+      	post {
+        	always {
+          		archiveArtifacts artifacts: 'trivy-image.json', allowEmptyArchive: true
+        	}
+      	}
 	}
+}
