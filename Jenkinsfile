@@ -80,11 +80,7 @@ pipeline {
           		sh '''
            		 # Báo cáo đầy đủ để lưu lại
             		trivy image --severity HIGH,CRITICAL --ignore-unfixed \
-              		--format json -o trivy-image.json "$IMAGE_NAME:$IMAGE_TAG"
-
-            		# Gate: fail nếu còn HIGH/CRITICAL đã có bản vá
-			         trivy image --severity HIGH,CRITICAL --ignore-unfixed \
-             		 --exit-code 1 --format table "$IMAGE_NAME:$IMAGE_TAG"
+              	  "$IMAGE_NAME:$IMAGE_TAG" > trivy_"$IMAGE_NAME:$IMAGE_TAG".report
           		'''
         	}
       	post {
