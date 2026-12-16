@@ -4,6 +4,7 @@ pipeline {
         APP_NAME       = 'simple-java-maven-app'
         AUTHOR         = 'thangtd1991'
         IMAGE_NAME     = "${AUTHOR}/${APP_NAME}"
+		WORK_SPACE     = '/var/jenkins/workspace/Build_java_project2_pipe-line'
     }
 
     stages {
@@ -80,7 +81,7 @@ pipeline {
           		sh '''
            		 # Báo cáo đầy đủ để lưu lại
             		trivy image --severity HIGH,CRITICAL --ignore-unfixed \
-              	  "$IMAGE_NAME:$IMAGE_TAG" > trivy_"$IMAGE_NAME:$IMAGE_TAG".report
+              	  "$IMAGE_NAME:$IMAGE_TAG" > $WORK_SPACE/trivy_$IMAGE_NAME:$IMAGE_TAG.report
           		'''
         	}
       	post {
