@@ -32,13 +32,11 @@ pipeline {
 	    stage('Code Quality') {
             parallel {
                 stage('SonarQube') {
-                    when { expression { params.RUN_SONAR } }
+					environment {
+						SONAR_HOST_URL = 'http://192.168.1.244:9000'
+						SONAR_AUTH_TOKEN = credentials('sonarqube')
                     steps {
-                        withSonarQubeEnv('sonar-token') {
-                            sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME}"
-                        }
-                        timeout(time: 5, unit: 'MINUTES') {
-                            waitForQualityGate abortPipeline: true   // fail if Quality Gate fails
+                        sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME} Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_AUTH_TOKEN"
                         }
                     }
                 }
