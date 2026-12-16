@@ -34,7 +34,7 @@ pipeline {
                 stage('SonarQube') {
                     when { expression { params.RUN_SONAR } }
                     steps {
-                        withSonarQubeEnv('sonarqube') {
+                        withSonarQubeEnv('sonar-token') {
                             sh "/opt/maven/bin/mvn -B -ntp sonar:sonar -Dsonar.projectKey=${APP_NAME}"
                         }
                         timeout(time: 5, unit: 'MINUTES') {
