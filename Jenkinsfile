@@ -87,11 +87,11 @@ pipeline {
              		 --exit-code 1 --format table "$IMAGE"
           		'''
         	}
-      	}
       	post {
         	always {
           		archiveArtifacts artifacts: 'trivy-image.json', allowEmptyArchive: true
-        	}
-      	}
+        		}
+      		}
+		}
 	}
 }
